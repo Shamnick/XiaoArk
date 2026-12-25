@@ -984,7 +984,7 @@ class AppLocalizations {
   /// `A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free.`
   String get desc {
     return Intl.message(
-      'A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free.',
+      'XiaoArk — a full-protocol proxy client powered by the mihomo core. Open source, clean and elegant.',
       name: 'desc',
       desc: '',
       args: [],

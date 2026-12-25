@@ -170,12 +170,19 @@ class _Sidebar extends ConsumerWidget {
       ],
       header: Padding(
         padding: const EdgeInsets.only(left: 4, bottom: 2),
-        child: Text(
-          appName,
-          maxLines: 1,
-          style: AppTextStyle.caption1.of(
-            context,
-          ).copyWith(color: context.colorScheme.onSurfaceVariant),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset('assets/images/icon.png', width: 26, height: 26),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                appName,
+                maxLines: 1,
+                style: AppTextStyle.headline.of(context, emphasized: true),
+              ),
+            ),
+          ],
         ),
       ),
       selectedIndex: currentIndex,
