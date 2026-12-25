@@ -177,7 +177,7 @@ class _Sidebar extends ConsumerWidget {
             const SizedBox(width: 8),
             Flexible(
               child: Text(
-                appName,
+                appDisplayName,
                 maxLines: 1,
                 style: AppTextStyle.headline.of(context, emphasized: true),
               ),
