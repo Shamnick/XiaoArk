@@ -159,6 +159,9 @@ class _Sidebar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final canExpand = canExpandSidebar(viewMode);
+    final showBrandName = canExpand && ref.watch(
+      appSettingProvider.select((state) => state.sidebarExpanded),
+    );
     final sidebarExpanded = ref.watch(
       appSettingProvider.select((state) => state.sidebarExpanded),
     );
@@ -174,12 +177,25 @@ class _Sidebar extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Image.asset('assets/images/icon.png', width: 26, height: 26),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Text(
-                appDisplayName,
-                maxLines: 1,
-                style: AppTextStyle.headline.of(context, emphasized: true),
+            ClipRect(
+              child: AnimatedSize(
+                duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOutCubic,
+                alignment: AlignmentDirectional.centerStart,
+                child: showBrandName
+                    ? Padding(
+                        padding: const EdgeInsetsDirectional.only(start: 8),
+                        child: Text(
+                          appDisplayName,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: AppTextStyle.headline.of(
+                            context,
+                            emphasized: true,
+                          ),
+                        ),
+                      )
+                    : const SizedBox(width: 0, height: 26),
               ),
             ),
           ],
